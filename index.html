@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АКАДЕМИЯ БАНКРОТСТВА | Бизнес с доходом от 300 000 ₽ в месяц</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #00b894;
+            --accent-dark: #00a085;
+            --danger: #e74c3c;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --dark: #343a40;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 15px 40px rgba(0, 184, 148, 0.15);
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f7fa;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            color: var(--primary);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+            border-radius: 2px;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            transition: var(--transition);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            height: 80px;
+            display: flex;
+            align-items: center;
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            background-color: rgba(26, 26, 46, 0.98);
+            height: 70px;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ЛОГОТИП НА МОБИЛЬНОМ - УБРАЛ ВСЕ АНИМАЦИИ И СДЕЛАЛ ПРОСТО ТЕКСТ */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            height: 100%;
+            margin-right: 20px;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            height: 100%;
+            white-space: nowrap;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .header-cta {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 15px rgba(0, 184, 148, 0.3);
+            margin-left: 10px;
+        }
+
+        .header-cta:hover {
+            background-color: var(--accent-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 184, 148, 0.4);
+        }
+
+        /* БУРГЕР МЕНЮ - ТЕПЕРЬ ЕСТЬ НА МОБАЙЛЕ */
+        .burger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 24px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1002;
+        }
+
+        .burger span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: white;
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .burger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .burger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* МОБИЛЬНОЕ МЕНЮ - ПРОСТОЕ И РАБОЧЕЕ */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(26, 26, 46, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            padding-top: 100px;
+            padding-bottom: 40px;
+            transition: var(--transition);
+            transform: translateY(-100%);
+            opacity: 0;
+            visibility: hidden;
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 0 20px;
+        }
+
+        .mobile-nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            padding: 18px 20px;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            background-color: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-left: 4px solid transparent;
+        }
+
+        .mobile-nav-link i {
+            font-size: 1.2rem;
+            color: var(--accent);
+            width: 25px;
+            text-align: center;
+        }
+
+        .mobile-nav-link:hover, .mobile-nav-link:active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--accent);
+            border-left-color: var(--accent);
+            transform: translateX(10px);
+        }
+
+        .mobile-cta {
+            margin-top: 30px;
+            width: calc(100% - 40px);
+            margin-left: 20px;
+            margin-right: 20px;
+            padding: 18px;
+            font-size: 1.2rem;
+            border-radius: var(--border-radius);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 180px 0 120px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.05"><path fill="white" d="M0,500Q0,250,250,250Q500,250,500,500Q500,750,250,750Q0,750,0,500Z"/></svg>');
+            background-size: 80%;
+            background-position: center;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-title span {
+            color: var(--accent);
+            position: relative;
+        }
+
+        .hero-title span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background-color: rgba(0, 184, 148, 0.3);
+            z-index: -1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+        }
+
+        .hero-facts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 3rem;
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .hero-facts.hidden {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .fact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            min-height: 100px;
+        }
+
+        .fact-item:hover {
+            transform: translateY(-5px);
+            background-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .fact-icon {
+            color: var(--accent);
+            font-size: 1.8rem;
+            min-width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 184, 148, 0.1);
+            border-radius: 10px;
+        }
+
+        .fact-text {
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        .timer-container {
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .timer-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timer-title i {
+            color: var(--danger);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .timer {
+            display: flex;
+            gap: 15px;
+        }
+
+        .timer-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 15px 10px;
+            border-radius: 10px;
+            min-width: 80px;
+        }
+
+        .timer-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .timer-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 5px;
+        }
+
+        .hero-cta {
+            background-color: var(--danger);
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            border-radius: var(--border-radius);
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.4);
+        }
+
+        .hero-cta:hover {
+            background-color: #c0392b;
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(231, 76, 60, 0.6);
+        }
+
+        /* BLOCKS */
+        .block {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 50px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .block.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .block:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-5px);
+        }
+
+        .block-title {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .block-text {
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .block-list {
+            list-style-type: none;
+            margin-bottom: 2rem;
+        }
+
+        .block-list li {
+            padding: 10px 0;
+            padding-left: 35px;
+            position: relative;
+        }
+
+        .block-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .block-list.danger li::before {
+            content: '✗';
+            color: var(--danger);
+        }
+
+        /* ТАБЛИЦА */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            table-layout: fixed;
+        }
+
+        .comparison-table th {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px 15px;
+            text-align: center;
+            font-weight: 600;
+            width: 33.33%;
+        }
+
+        .comparison-table td {
+            padding: 20px 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            text-align: center;
+            vertical-align: middle;
+            width: 33.33%;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+
+        .comparison-table .yes {
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .comparison-table .no {
+            color: var(--danger);
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .comparison-table .partial {
+            color: #f39c12;
+            font-weight: bold;
+        }
+
+        /* КАРТОЧКИ ДЛЯ МОБАЙЛА */
+        .comparison-cards {
+            display: none;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 2rem;
+        }
+
+        .comparison-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .comparison-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+            text-align: center;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .comparison-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .comparison-item:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-item-label {
+            font-weight: 500;
+            color: var(--dark);
+            flex: 1;
+        }
+
+        .comparison-item-value {
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-left: 15px;
+        }
+
+        .comparison-item-value.yes {
+            color: var(--accent);
+        }
+
+        .comparison-item-value.no {
+            color: var(--danger);
+        }
+
+        .comparison-item-value.partial {
+            color: #f39c12;
+        }
+
+        /* CTA SECTION */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta-title {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-text {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 18px 35px;
+            border-radius: var(--border-radius);
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+            box-shadow: 0 10px 25px rgba(0, 184, 148, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-dark);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(0, 184, 148, 0.6);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: white;
+            transform: translateY(-5px);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-logo span {
+            color: var(--accent);
+        }
+
+        .footer-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0.8;
+        }
+
+        .footer-links h4, .footer-docs h4 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-links ul, .footer-docs ul {
+            list-style-type: none;
+        }
+
+        .footer-links li, .footer-docs li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a, .footer-docs a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover, .footer-docs a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* SUPPORT MODAL */
+        .support-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .support-modal.active {
+            display: flex;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            position: relative;
+            animation: slideUp 0.4s;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--danger);
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .support-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            padding: 15px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 184, 148, 0.1);
+        }
+
+        .form-submit {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+
+        .form-submit:hover {
+            background-color: var(--accent-dark);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1200px) {
+            .hero-facts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.4rem;
+            }
+            
+            .block-title {
+                font-size: 1.9rem;
+            }
+            
+            .nav-menu {
+                gap: 15px;
+            }
+            
+            .nav-link {
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu, .header-cta {
+                display: none;
+            }
+            
+            /* ПОКАЗЫВАЕМ БУРГЕР НА МОБАЙЛЕ */
+            .burger {
+                display: flex;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero-title {
+                font-size: 2.3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .block {
+                padding: 30px 20px;
+            }
+            
+            .timer {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .hero-facts {
+                grid-template-columns: 1fr;
+            }
+            
+            /* На мобиле скрываем таблицу и показываем карточки */
+            .comparison-table {
+                display: none;
+            }
+            
+            .comparison-cards {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 1.9rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+            }
+            
+            .block-title {
+                font-size: 1.6rem;
+            }
+            
+            .timer-block {
+                min-width: 70px;
+                padding: 12px 8px;
+            }
+            
+            .timer-value {
+                font-size: 2rem;
+            }
+            
+            .logo {
+                font-size: 1.4rem;
+            }
+            
+            .logo i {
+                font-size: 1.6rem;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .logo {
+                font-size: 1.2rem;
+            }
+            
+            .logo i {
+                font-size: 1.4rem;
+            }
+            
+            .comparison-card {
+                padding: 20px 15px;
+            }
+            
+            .comparison-item {
+                padding: 10px 0;
+            }
+            
+            .mobile-nav-link {
+                font-size: 1.1rem;
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-balance-scale"></i>
+                    <span>АКАДЕМИЯ БАНКРОТСТВА</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#about" class="nav-link">О франшизе</a>
+                <a href="#why" class="nav-link">Почему банкротство</a>
+                <a href="#for-whom" class="nav-link">Для кого</a>
+                <a href="#numbers" class="nav-link">Цифры</a>
+                <a href="#support" class="nav-link">Поддержка</a>
+                <a href="#comparison" class="nav-link">Сравнение</a>
+                <a href="#contacts" class="nav-link">Контакты</a>
+                <button class="header-cta" id="headerCta">
+                    <i class="fas fa-lock"></i> Зафиксировать 0 ₽
+                </button>
+            </nav>
+            
+            <!-- БУРГЕР ТЕПЕРЬ ЕСТЬ -->
+            <button class="burger" id="burger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        
+        <!-- МОБИЛЬНОЕ МЕНЮ - ПРОСТОЕ -->
+        <div class="mobile-menu" id="mobileMenu">
+            <nav class="mobile-nav">
+                <a href="#about" class="mobile-nav-link">
+                    <i class="fas fa-building"></i>
+                    О франшизе
+                </a>
+                <a href="#why" class="mobile-nav-link">
+                    <i class="fas fa-question-circle"></i>
+                    Почему банкротство
+                </a>
+                <a href="#for-whom" class="mobile-nav-link">
+                    <i class="fas fa-user-check"></i>
+                    Для кого
+                </a>
+                <a href="#numbers" class="mobile-nav-link">
+                    <i class="fas fa-chart-bar"></i>
+                    Цифры
+                </a>
+                <a href="#support" class="mobile-nav-link">
+                    <i class="fas fa-headset"></i>
+                    Поддержка
+                </a>
+                <a href="#comparison" class="mobile-nav-link">
+                    <i class="fas fa-balance-scale-right"></i>
+                    Сравнение
+                </a>
+                <a href="#contacts" class="mobile-nav-link">
+                    <i class="fas fa-address-book"></i>
+                    Контакты
+                </a>
+            </nav>
+            
+            <button class="header-cta mobile-cta" id="mobileCta">
+                <i class="fas fa-lock"></i> Зафиксировать 0 ₽
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Бизнес по банкротству физических лиц <span>с доходом от 300 000 ₽ в месяц</span></h1>
+                <p class="hero-subtitle">Без паушального взноса и без юридического опыта. По системе, в которой мы зарабатываем только тогда, когда зарабатываете вы.</p>
+                
+                <div class="hero-facts" id="heroFacts">
+                    <div class="fact-item">
+                        <div class="fact-icon"><i class="fas fa-ruble-sign"></i></div>
+                        <div class="fact-text">Паушальный взнос — 0 ₽ до конца месяца</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-icon"><i class="fas fa-users"></i></div>
+                        <div class="fact-text">Клиенты, юристы и бизнес-система включены</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-icon"><i class="fas fa-calendar-alt"></i></div>
+                        <div class="fact-text">Работаем с 2014 года</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="fact-text">Более 40 офисов по стране</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <div class="fact-text">Подходит даже без опыта в юриспруденции</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="fact-text">Отработанная бизнес-модель с гарантией результата</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-icon"><i class="fas fa-shield-alt"></i></div>
+                        <div class="fact-text">Полная юридическая защита и сопровождение</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-icon"><i class="fas fa-handshake"></i></div>
+                        <div class="fact-text">Партнерские условия без скрытых платежей</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-icon"><i class="fas fa-rocket"></i></div>
+                        <div class="fact-text">Быстрый старт - первые клиенты через 2 недели</div>
+                    </div>
+                </div>
+                
+                <div class="timer-container">
+                    <div class="timer-title">
+                        <i class="fas fa-clock"></i> До окончания условий с 0 ₽ осталось:
+                    </div>
+                    <div class="timer" id="timer">
+                        <div class="timer-block">
+                            <div class="timer-value" id="days">07</div>
+                            <div class="timer-label">Дней</div>
+                        </div>
+                        <div class="timer-block">
+                            <div class="timer-value" id="hours">19</div>
+                            <div class="timer-label">Часов</div>
+                        </div>
+                        <div class="timer-block">
+                            <div class="timer-value" id="minutes">45</div>
+                            <div class="timer-label">Минут</div>
+                        </div>
+                        <div class="timer-block">
+                            <div class="timer-value" id="seconds">22</div>
+                            <div class="timer-label">Секунд</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="hero-cta" id="heroCta">
+                    <i class="fas fa-fire"></i> Зафиксировать условия 0 ₽
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT BLOCK -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Почему вход в бизнес — без паушального взноса</h2>
+            
+            <div class="block" id="block1">
+                <div class="block-text">
+                    Большинство франшиз зарабатывают на продаже франшизы. Мы зарабатываем на результатах партнёров. Это принципиальная разница в модели.
+                </div>
+                
+                <h3 class="block-title">Что это означает для вас</h3>
+                
+                <ul class="block-list">
+                    <li>Вы не платите за «право попробовать»</li>
+                    <li>Мы финансово заинтересованы в вашем доходе</li>
+                    <li>Если бизнес не зарабатывает — мы тоже не зарабатываем</li>
+                </ul>
+                
+                <div class="block-text">
+                    <strong>📌 Это не маркетинговая акция.</strong><br>
+                    <strong>📌 Это стратегия масштабирования сети и отбора сильных партнёров.</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOR WHOM BLOCK -->
+    <section id="for-whom">
+        <div class="container">
+            <h2 class="section-title">Для кого этот бизнес</h2>
+            
+            <div class="block" id="block2">
+                <h3 class="block-title">Этот бизнес подойдёт вам, если вы:</h3>
+                
+                <ul class="block-list">
+                    <li>Ищете понятный и законный бизнес</li>
+                    <li>Предпочитаете цифры, а не громкие обещания</li>
+                    <li>Хотите стабильный спрос, а не временный тренд</li>
+                    <li>Готовы управлять процессами, а не действовать наугад</li>
+                    <li>Рассматриваете доход от 300 000 ₽ в месяц и выше</li>
+                </ul>
+                
+                <h3 class="block-title">Этот бизнес не подойдёт, если вы:</h3>
+                
+                <ul class="block-list danger">
+                    <li>Ищете полностью пассивный доход</li>
+                    <li>Не готовы общаться с клиентами</li>
+                    <li>Не хотите работать по выстроенной системе</li>
+                </ul>
+                
+                <div class="block-text">
+                    <strong>👉 Мы не продаём эту модель всем подряд.</strong><br>
+                    Это осознанный фильтр, а не ограничение.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY BLOCK -->
+    <section id="why">
+        <div class="container">
+            <h2 class="section-title">Почему рынок банкротства не исчезнет</h2>
+            
+            <div class="block" id="block3">
+                <h3 class="block-title">Рынок, который растёт в любой экономике</h3>
+                
+                <ul class="block-list">
+                    <li>Миллионы людей находятся в долговой нагрузке</li>
+                    <li>Закон полностью легализует процедуру банкротства</li>
+                    <li>Экономическое давление на население усиливается</li>
+                    <li>Людям нужен официальный и безопасный выход из ситуации</li>
+                </ul>
+                
+                <div class="block-text">
+                    <strong>Это не бизнес на хайпе.</strong><br>
+                    Это антикризисная юридическая ниша с устойчивым спросом.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUPPORT BLOCK -->
+    <section id="support">
+        <div class="container">
+            <h2 class="section-title">Поддержка на всех этапах</h2>
+            
+            <div class="block" id="block4">
+                <h3 class="block-title">Юридический опыт не требуется</h3>
+                
+                <div class="block-text">
+                    Вам не нужно разбираться в тонкостях законодательства. Вы управляете бизнесом — юридическую часть берёт на себя наша команда.
+                </div>
+                
+                <h3 class="block-title">Мы полностью закрываем:</h3>
+                
+                <ul class="block-list">
+                    <li>Юридическое сопровождение</li>
+                    <li>Работу с арбитражными управляющими</li>
+                    <li>Контроль процедур банкротства</li>
+                    <li>Сложные и спорные процессы</li>
+                </ul>
+                
+                <h3 class="block-title">Вы получаете:</h3>
+                
+                <ul class="block-list">
+                    <li>Обучение</li>
+                    <li>Скрипты и регламенты</li>
+                    <li>Постоянную поддержку</li>
+                    <li>Контроль качества на всех этапах</li>
+                </ul>
+                
+                <button class="btn btn-primary" id="supportBtn">
+                    <i class="fas fa-headset"></i> Получить консультацию по поддержке
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- NUMBERS BLOCK -->
+    <section id="numbers">
+        <div class="container">
+            <h2 class="section-title">Цифры без фантазий</h2>
+            
+            <div class="block" id="block5">
+                <h3 class="block-title">Финансовая модель на реальных показателях</h3>
+                
+                <div class="block-text">
+                    <strong>Пример расчёта:</strong>
+                </div>
+                
+                <ul class="block-list">
+                    <li>Средний чек: от 120 000 ₽</li>
+                    <li>3–5 клиентов в месяц: 360 000 – 600 000 ₽</li>
+                    <li>Расходы: офис и команда</li>
+                    <li>Окупаемость: от 4 месяцев</li>
+                </ul>
+                
+                <div class="block-text">
+                    <strong style="color: var(--accent);">❗ Паушальный взнос — 0 ₽</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPARISON BLOCK -->
+    <section id="comparison">
+        <div class="container">
+            <h2 class="section-title">Сравнение с другими франшизами</h2>
+            
+            <div class="block" id="block6">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Вопрос</th>
+                            <th>Мы</th>
+                            <th>Другие</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Паушальный взнос</td>
+                            <td class="yes">❌</td>
+                            <td class="no">✔</td>
+                        </tr>
+                        <tr>
+                            <td>Клиенты</td>
+                            <td class="yes">✔</td>
+                            <td class="no">❌</td>
+                        </tr>
+                        <tr>
+                            <td>Поддержка</td>
+                            <td class="yes">✔</td>
+                            <td class="partial">Частично</td>
+                        </tr>
+                        <tr>
+                            <td>Заинтересованность в вашем доходе</td>
+                            <td class="yes">✔</td>
+                            <td class="no">❌</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="comparison-cards">
+                    <div class="comparison-card">
+                        <div class="comparison-card-title">Паушальный взнос</div>
+                        <div class="comparison-item">
+                            <div class="comparison-item-label">Мы</div>
+                            <div class="comparison-item-value yes">❌</div>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="comparison-item-label">Другие</div>
+                            <div class="comparison-item-value no">✔</div>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-card">
+                        <div class="comparison-card-title">Клиенты</div>
+                        <div class="comparison-item">
+                            <div class="comparison-item-label">Мы</div>
+                            <div class="comparison-item-value yes">✔</div>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="comparison-item-label">Другие</div>
+                            <div class="comparison-item-value no">❌</div>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-card">
+                        <div class="comparison-card-title">Поддержка</div>
+                        <div class="comparison-item">
+                            <div class="comparison-item-label">Мы</div>
+                            <div class="comparison-item-value yes">✔</div>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="comparison-item-label">Другие</div>
+                            <div class="comparison-item-value partial">Частично</div>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-card">
+                        <div class="comparison-card-title">Заинтересованность в вашем доходе</div>
+                        <div class="comparison-item">
+                            <div class="comparison-item-label">Мы</div>
+                            <div class="comparison-item-value yes">✔</div>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="comparison-item-label">Другие</div>
+                            <div class="comparison-item-value no">❌</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="cta-section" id="final-cta">
+        <div class="container">
+            <h2 class="cta-title">Условия действуют ограниченное время</h2>
+            <p class="cta-text">
+                — Вход с 0 ₽ — до конца месяца<br>
+                — Количество городов ограничено<br>
+                — Далее действуют стандартные условия
+            </p>
+            
+            <div class="cta-buttons">
+                <button class="btn btn-primary" id="finalCta">
+                    <i class="fas fa-lock"></i> Зафиксировать паушальный взнос 0 ₽
+                </button>
+                <button class="btn btn-secondary" id="calcBtn">
+                    <i class="fas fa-calculator"></i> Получить расчёт под мой город
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contacts">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="footer-logo">АКАДЕМИЯ <span>БАНКРОТСТВА</span></div>
+                    <p><i class="fas fa-map-marker-alt"></i> Москва-Сити, Пресненская наб., 12, Башня «Федерация»</p>
+                    <p><i class="fas fa-phone"></i> 8 (800) 505-94-88</p>
+                    <p><i class="fas fa-envelope"></i> info@akban.ru</p>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="#about">О франшизе</a></li>
+                        <li><a href="#why">Почему банкротство</a></li>
+                        <li><a href="#for-whom">Для кого</a></li>
+                        <li><a href="#numbers">Цифры</a></li>
+                        <li><a href="#support">Поддержка</a></li>
+                        <li><a href="#comparison">Сравнение</a></li>
+                        <li><a href="#contacts">Контакты</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-docs">
+                    <h4>Документы</h4>
+                    <ul>
+                        <li><a href="#">Договор оферты</a></li>
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                © 2026 Академия банкротства. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <!-- SUPPORT MODAL -->
+    <div class="support-modal" id="supportModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <h3 class="modal-title">Поддержка и консультация</h3>
+            
+            <form class="support-form" id="supportForm">
+                <div class="form-group">
+                    <label for="name">Ваше имя</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Телефон</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="city">Город</label>
+                    <input type="text" id="city" name="city" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="question">Ваш вопрос</label>
+                    <textarea id="question" name="question" rows="4"></textarea>
+                </div>
+                
+                <button type="submit" class="form-submit">
+                    <i class="fas fa-paper-plane"></i> Отправить запрос
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Header scroll effect
+            const header = document.getElementById('header');
+            const heroFacts = document.getElementById('heroFacts');
+            let lastScrollTop = 0;
+            let isScrollingDown = false;
+            let scrollTimeout;
+            
+            window.addEventListener('scroll', function() {
+                // Header scroll effect
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+                
+                // Detect scroll direction
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                isScrollingDown = scrollTop > lastScrollTop;
+                lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+                
+                // Hero facts animation based on scroll direction
+                const heroSection = document.getElementById('hero');
+                const heroRect = heroSection.getBoundingClientRect();
+                
+                // Если мы в герое или чуть ниже
+                if (heroRect.top < window.innerHeight && heroRect.bottom > 0) {
+                    // Показываем карточки с анимацией
+                    heroFacts.classList.remove('hidden');
+                } else if (isScrollingDown && heroRect.bottom < 0) {
+                    // Скроллим вниз, герой ушел вверх - скрываем карточки
+                    heroFacts.classList.add('hidden');
+                } else if (!isScrollingDown && heroRect.top > window.innerHeight) {
+                    // Скроллим вверх, герой еще не появился - скрываем карточки
+                    heroFacts.classList.add('hidden');
+                }
+                
+                // Clear previous timeout
+                clearTimeout(scrollTimeout);
+                
+                // Set timeout to handle scroll end
+                scrollTimeout = setTimeout(function() {
+                    // При остановке скролла, если герой в области видимости, показываем карточки
+                    if (heroRect.top < window.innerHeight && heroRect.bottom > 0) {
+                        heroFacts.classList.remove('hidden');
+                    }
+                }, 100);
+            });
+
+            // МОБИЛЬНОЕ МЕНЮ - ПРОСТОЕ И РАБОЧЕЕ
+            const burger = document.getElementById('burger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+            const mobileCta = document.getElementById('mobileCta');
+            
+            // Текущее состояние меню
+            let isMenuOpen = false;
+            
+            // Обработчик клика по бургеру
+            burger.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                if (!isMenuOpen) {
+                    // Открываем меню
+                    mobileMenu.classList.add('active');
+                    burger.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                    isMenuOpen = true;
+                } else {
+                    // Закрываем меню
+                    mobileMenu.classList.remove('active');
+                    burger.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                    isMenuOpen = false;
+                }
+            });
+            
+            // Закрытие меню при клике на ссылку
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.remove('active');
+                    burger.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                    isMenuOpen = false;
+                });
+            });
+            
+            // Закрытие меню при клике на CTA в мобильном меню
+            if (mobileCta) {
+                mobileCta.addEventListener('click', function() {
+                    mobileMenu.classList.remove('active');
+                    burger.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                    isMenuOpen = false;
+                });
+            }
+            
+            // Закрытие меню при клике вне его
+            document.addEventListener('click', function(event) {
+                const isClickInsideMenu = mobileMenu.contains(event.target);
+                const isClickOnBurger = burger.contains(event.target);
+                
+                if (!isClickInsideMenu && !isClickOnBurger && isMenuOpen) {
+                    mobileMenu.classList.remove('active');
+                    burger.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                    isMenuOpen = false;
+                }
+            });
+            
+            // Закрытие меню при изменении размера окна
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768 && isMenuOpen) {
+                    mobileMenu.classList.remove('active');
+                    burger.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                    isMenuOpen = false;
+                }
+            });
+
+            // Timer
+            function updateTimer() {
+                const daysElement = document.getElementById('days');
+                const hoursElement = document.getElementById('hours');
+                const minutesElement = document.getElementById('minutes');
+                const secondsElement = document.getElementById('seconds');
+                
+                // Set the end date (7 days from now)
+                const endDate = new Date();
+                endDate.setDate(endDate.getDate() + 7);
+                endDate.setHours(23, 59, 59, 999);
+                
+                function calculateTime() {
+                    const now = new Date().getTime();
+                    const distance = endDate - now;
+                    
+                    if (distance < 0) {
+                        // Timer expired
+                        daysElement.textContent = '00';
+                        hoursElement.textContent = '00';
+                        minutesElement.textContent = '00';
+                        secondsElement.textContent = '00';
+                        return;
+                    }
+                    
+                    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                    
+                    daysElement.textContent = days.toString().padStart(2, '0');
+                    hoursElement.textContent = hours.toString().padStart(2, '0');
+                    minutesElement.textContent = minutes.toString().padStart(2, '0');
+                    secondsElement.textContent = seconds.toString().padStart(2, '0');
+                }
+                
+                calculateTime();
+                setInterval(calculateTime, 1000);
+            }
+            
+            updateTimer();
+
+            // Scroll animations for blocks
+            function animateBlocks() {
+                const blocks = document.querySelectorAll('.block');
+                
+                blocks.forEach(block => {
+                    const blockPosition = block.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.2;
+                    
+                    if (blockPosition < screenPosition) {
+                        block.classList.add('animated');
+                    } else {
+                        block.classList.remove('animated');
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', animateBlocks);
+            animateBlocks(); // Initial check
+
+            // Support modal
+            const supportBtn = document.getElementById('supportBtn');
+            const supportModal = document.getElementById('supportModal');
+            const modalClose = document.getElementById('modalClose');
+            const supportForm = document.getElementById('supportForm');
+            
+            // Open modal from various buttons
+            const buttonsToOpenModal = [
+                'supportBtn', 'headerCta', 'mobileCta', 'heroCta', 'finalCta', 'calcBtn'
+            ];
+            
+            buttonsToOpenModal.forEach(btnId => {
+                const btn = document.getElementById(btnId);
+                if (btn) {
+                    btn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        supportModal.classList.add('active');
+                        document.body.style.overflow = 'hidden';
+                        
+                        // Закрываем мобильное меню если открыто
+                        if (isMenuOpen) {
+                            mobileMenu.classList.remove('active');
+                            burger.classList.remove('active');
+                            isMenuOpen = false;
+                        }
+                    });
+                }
+            });
+            
+            // Close modal
+            modalClose.addEventListener('click', function() {
+                supportModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target === supportModal) {
+                    supportModal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Form submission
+            supportForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = new FormData(supportForm);
+                const data = Object.fromEntries(formData);
+                
+                // In a real application, you would send this data to a server
+                console.log('Form submitted with data:', data);
+                
+                // Show success message
+                alert('Ваша заявка успешно отправлена! Наш менеджер свяжется с вами в ближайшее время.');
+                
+                // Close modal and reset form
+                supportModal.classList.remove('active');
+                supportForm.reset();
+                document.body.style.overflow = 'auto';
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                    
+                    // Закрываем мобильное меню после клика
+                    if (isMenuOpen) {
+                        mobileMenu.classList.remove('active');
+                        burger.classList.remove('active');
+                        document.body.style.overflow = 'auto';
+                        isMenuOpen = false;
+                    }
+                });
+            });
+            
+            // Initial animation for hero facts
+            setTimeout(() => {
+                heroFacts.classList.remove('hidden');
+            }, 300);
+        });
+    </script>
+</body>
+</html>
